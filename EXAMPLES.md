@@ -60,7 +60,8 @@ with DrawThingsClient("server.example.com:7859", insecure=False, verify_ssl=Fals
 
 ### Generation Presets
 
-The bundled catalog contains 34 recipes synced from DTLine. Use
+The bundled catalog contains 35 recipes: the 34-file DTLine snapshot plus an
+official Ideogram 4.6 export. Use
 `ImageGenerationConfig.from_preset()` with the exact model filename from
 `examples/list_models.py`; any explicit keyword overrides the preset:
 

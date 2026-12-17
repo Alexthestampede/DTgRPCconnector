@@ -24,9 +24,9 @@ from presets import (  # noqa: E402
 
 
 class PresetTests(unittest.TestCase):
-    def test_catalog_contains_current_dtline_snapshot(self):
+    def test_catalog_contains_current_preset_snapshot(self):
         presets = list_presets()
-        self.assertEqual(len(presets), 34)
+        self.assertEqual(len(presets), 35)
         self.assertEqual(len({preset.key for preset in presets}), len(presets))
 
     def test_every_preset_builds_and_serializes_a_config(self):
@@ -121,6 +121,25 @@ class PresetTests(unittest.TestCase):
         self.assertIn("JSON formatter", preset.prompt_expander_system)
         self.assertTrue(preset.to_config(model="ideogram.ckpt").expand_prompt_to_json)
 
+    def test_ideogram_46_official_export(self):
+        for lookup in ("ideogram46_official", "Ideogram 4.6 (Official)"):
+            self.assertEqual(get_preset(lookup).key, "ideogram46_official")
+
+        preset = get_preset("ideogram46_official")
+        self.assertEqual(preset.name, "Ideogram 4.6 (Official)")
+        self.assertNotIn("seed", preset.data)
+        self.assertNotIn("model", preset.data)
+
+        config = preset.to_config(model="ideogram_4.6_dev_i4x.ckpt")
+        self.assertEqual(config.model, "ideogram_4.6_dev_i4x.ckpt")
+        self.assertEqual(config.steps, 12)
+        self.assertEqual(config.cfg_scale, 1.0)
+        self.assertEqual(config.scheduler, "DDIM Trailing")
+        self.assertEqual(config.shift, 3.85)
+        self.assertEqual((config.width, config.height), (1024, 1024))
+        self.assertFalse(config.expand_prompt_to_json)
+        self.assertTrue(config.to_flatbuffer())
+
     def test_load_custom_json(self):
         data = {
             "name": "Custom",
@@ -151,6 +170,68 @@ class PresetTests(unittest.TestCase):
                 )
                 with self.assertRaises(ValueError):
                     preset.to_config(model="test.ckpt")
+
+
+class TestSnapbackSchema(unittest.TestCase):
+    """Round-trip the snapback fields synced from upstream config.fbs (slots 92-96)."""
+
+    @staticmethod
+    def _config(**overrides):
+        kwargs = dict(
+            model="test.ckpt",
+            steps=20,
+            width=512,
+            height=512,
+            cfg_scale=7.0,
+            scheduler="Euler",
+            seed=42,
+        )
+        kwargs.update(overrides)
+        return ImageGenerationConfig(**kwargs)
+
+    @staticmethod
+    def _table(config):
+        import GenerationConfiguration as GC
+
+        return GC.GenerationConfiguration.GetRootAs(config.to_flatbuffer())
+
+    def test_vtable_covers_slot_96(self):
+        # All snapback slots written => vtable holds 2 header words + 97 slot offsets.
+        config = self._config(
+            snapback=True,
+            snapback_pixel_difference=25.5,
+            snapback_blur=4.0,
+            snapback_feather=30.0,
+            snapback_shade_match=False,
+        )
+        buf = config.to_flatbuffer()
+        root = int.from_bytes(buf[0:4], "little")
+        vtable = root - int.from_bytes(buf[root : root + 4], "little", signed=True)
+        vt_size = int.from_bytes(buf[vtable : vtable + 2], "little")
+        self.assertGreaterEqual(vt_size, 4 + 2 * 97)
+
+    def test_snapback_overrides_round_trip(self):
+        config = self._config(
+            snapback=True,
+            snapback_pixel_difference=25.5,
+            snapback_blur=4.0,
+            snapback_feather=30.0,
+            snapback_shade_match=False,
+        )
+        tab = self._table(config)
+        self.assertTrue(tab.Snapback())
+        self.assertAlmostEqual(tab.SnapbackPixelDifference(), 25.5, places=5)
+        self.assertAlmostEqual(tab.SnapbackBlur(), 4.0, places=5)
+        self.assertAlmostEqual(tab.SnapbackFeather(), 30.0, places=5)
+        self.assertFalse(tab.SnapbackShadeMatch())
+
+    def test_snapback_defaults_match_upstream(self):
+        tab = self._table(self._config())
+        self.assertFalse(tab.Snapback())
+        self.assertAlmostEqual(tab.SnapbackPixelDifference(), 15.0, places=5)
+        self.assertAlmostEqual(tab.SnapbackBlur(), 8.0, places=5)
+        self.assertAlmostEqual(tab.SnapbackFeather(), 60.0, places=5)
+        self.assertTrue(tab.SnapbackShadeMatch())
 
 
 if __name__ == "__main__":

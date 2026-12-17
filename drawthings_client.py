@@ -363,6 +363,11 @@ class ImageGenerationConfig:
     uses_sol_attention: bool = False
     sol_attention_start: int = 2
     sol_attention_tau: float = 0.5
+    snapback: bool = False
+    snapback_pixel_difference: float = 15.0
+    snapback_blur: float = 8.0
+    snapback_feather: float = 60.0
+    snapback_shade_match: bool = True
     # LoRA and ControlNet
     loras: List[LoRAConfig] = field(default_factory=list)
     controls: List[ControlNetConfig] = field(default_factory=list)
@@ -644,6 +649,15 @@ class ImageGenerationConfig:
             builder, self.sol_attention_start
         )
         GenerationConfiguration.AddSolAttentionTau(builder, self.sol_attention_tau)
+        GenerationConfiguration.AddSnapback(builder, self.snapback)
+        GenerationConfiguration.AddSnapbackPixelDifference(
+            builder, self.snapback_pixel_difference
+        )
+        GenerationConfiguration.AddSnapbackBlur(builder, self.snapback_blur)
+        GenerationConfiguration.AddSnapbackFeather(builder, self.snapback_feather)
+        GenerationConfiguration.AddSnapbackShadeMatch(
+            builder, self.snapback_shade_match
+        )
 
         config = GenerationConfiguration.End(builder)
         builder.Finish(config)

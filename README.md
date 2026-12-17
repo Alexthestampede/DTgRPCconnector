@@ -17,7 +17,7 @@ A comprehensive Python client library for the [Draw Things](https://drawthings.a
 - **Model Discovery**: List and browse available models and LoRAs
 - **Streaming Progress**: Real-time progress updates during generation
 - **Advanced Config**: FLUX guidance embed, separate text encoders, TeaCache, tiled diffusion/decoding, video generation, stage 2, causal inference, compression artifacts, and more
-- **Bundled Generation Presets**: 34 recipes synced from DTLine, including SD 1.5/SDXL, FLUX, Qwen, Pony, Krea 2, MiniMax H3, MOSS, and LTX video
+- **Bundled Generation Presets**: 35 recipes, including the 34-file DTLine snapshot plus an official Ideogram 4.6 export, covering SD 1.5/SDXL, FLUX, Qwen, Pony, Krea 2, MiniMax H3, MOSS, and LTX video
 
 ## Requirements
 
@@ -452,6 +452,11 @@ config = ImageGenerationConfig(
     uses_sol_attention=False,       # Sol attention (FLUX.2 Klein etc.)
     sol_attention_start=2,
     sol_attention_tau=0.5,
+    snapback=False,                 # Snapback correction (slots 92-96)
+    snapback_pixel_difference=15.0,
+    snapback_blur=8.0,
+    snapback_feather=60.0,
+    snapback_shade_match=True,
 
     # --- Misc ---
     zero_negative_prompt=False,
@@ -767,7 +772,7 @@ gRPC/
 ├── drawthings_client.py         # Main client: DrawThingsClient, ImageGenerationConfig,
 │                                #   LoRAConfig, ControlNetConfig, ReferenceImage, GenerationResult
 ├── presets.py                   # Preset lookup and ImageGenerationConfig conversion
-├── preset_data/                 # 34 bundled DTLine generation presets + source record
+├── preset_data/                 # 35 bundled generation presets + source records
 ├── model_metadata.py            # Model discovery / latent size detection
 ├── tensor_decoder.py            # Decode CCV tensors to PNG (auto-detects fpzip) + audio tensors
 ├── tensor_encoder.py            # Encode images to CCV tensor format

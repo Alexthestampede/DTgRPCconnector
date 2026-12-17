@@ -87,7 +87,7 @@ The `draw-things-community/` clone is the reference for server internals. When a
 2. Add matching fields + `Add...` calls to `ImageGenerationConfig.to_flatbuffer()`
 3. Regenerate protobuf only if `imageService.proto` changed (it rarely does)
 
-Last sync (2026-09): config.fbs added `color_calibration`, `expand_prompt_to_json`, `shift_for_audio`, `uses_sol_attention`, `sol_attention_start`, `sol_attention_tau` (slots 86-91).
+Last sync (2026-12): config.fbs added `snapback`, `snapback_pixel_difference`, `snapback_blur`, `snapback_feather`, `snapback_shade_match` (slots 92-96), bringing the wrapper to the full 97-field upstream schema. Prior sync (2026-09): config.fbs added `color_calibration`, `expand_prompt_to_json`, `shift_for_audio`, `uses_sol_attention`, `sol_attention_start`, `sol_attention_tau` (slots 86-91).
 
 ## Important Constraints from README
 
@@ -131,7 +131,7 @@ References are encoded at native size by default, independently of the output ca
 
 ## Generation Presets
 
-`presets.py` loads the bundled DTLine catalog from `preset_data/`. Use `ImageGenerationConfig.from_preset("krea2_turbo", model="...", **overrides)` or `get_preset(...).to_config(...)`. The converter accepts filename stems/display names, numeric or named samplers, DTLine snake_case keys, and Draw Things camelCase exports. DTLine simplified hires/tile dimensions are pixels and are converted to 64-pixel scale units; native camelCase Draw Things hires values are already scale units. `prompt_expander_system` is metadata only. Update the catalog count test in `tests/test_presets.py` when syncing presets.
+`presets.py` loads the bundled catalog from `preset_data/` (the DTLine snapshot plus the normalized Ideogram 4.6 export). Use `ImageGenerationConfig.from_preset("krea2_turbo", model="...", **overrides)` or `get_preset(...).to_config(...)`. The converter accepts filename stems/display names, numeric or named samplers, DTLine snake_case keys, and Draw Things camelCase exports. DTLine simplified hires/tile dimensions are pixels and are converted to 64-pixel scale units; native camelCase Draw Things hires values are already scale units. `prompt_expander_system` is metadata only. Update the catalog count test in `tests/test_presets.py` when syncing presets.
 
 ## Video Generation Notes
 
