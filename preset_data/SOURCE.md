@@ -1,15 +1,16 @@
 # Preset catalog source
 
-The catalog contains 35 generation preset JSON files:
+The catalog contains 36 generation preset JSON files:
 
 - 34 were copied from [DTLine](https://github.com/Alexthestampede/dtline),
   directory `settings/presets/`, at commit
   [`b32543494bdb255c9be48a0d5e3925305eb2fda5`](https://github.com/Alexthestampede/dtline/commit/b32543494bdb255c9be48a0d5e3925305eb2fda5)
   (2026-11-21). Those JSON files are unmodified.
-- `ideogram46_official.json` was normalized from a user-provided official Draw
-  Things export preserved verbatim at `source_exports/ideogram46_official.txt`.
-  Its captured seed and model filename are intentionally not part of the
-  reusable preset.
+- `ideogram46_official.json` and `anima29_official.json` were normalized from
+  user-provided official Draw Things exports preserved verbatim at
+  `source_exports/ideogram46_official.txt` and
+  `source_exports/anima29_official.txt`. Their captured seeds and model
+  filenames are intentionally not part of the reusable presets.
 
 `../presets.py` loads this catalog and converts both DTLine's simplified keys
 and native Draw Things preset-export keys into `ImageGenerationConfig` values.

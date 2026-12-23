@@ -17,7 +17,7 @@ A comprehensive Python client library for the [Draw Things](https://drawthings.a
 - **Model Discovery**: List and browse available models and LoRAs
 - **Streaming Progress**: Real-time progress updates during generation
 - **Advanced Config**: FLUX guidance embed, separate text encoders, TeaCache, tiled diffusion/decoding, video generation, stage 2, causal inference, compression artifacts, and more
-- **Bundled Generation Presets**: 35 recipes, including the 34-file DTLine snapshot plus an official Ideogram 4.6 export, covering SD 1.5/SDXL, FLUX, Qwen, Pony, Krea 2, MiniMax H3, MOSS, and LTX video
+- **Bundled Generation Presets**: 36 recipes, including the 34-file DTLine snapshot plus official Ideogram 4.6 and Anima 2.9 exports, covering SD 1.5/SDXL, FLUX, Qwen, Pony, Krea 2, MiniMax H3, MOSS, and LTX video
 
 ## Requirements
 

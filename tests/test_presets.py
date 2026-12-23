@@ -26,7 +26,7 @@ from presets import (  # noqa: E402
 class PresetTests(unittest.TestCase):
     def test_catalog_contains_current_preset_snapshot(self):
         presets = list_presets()
-        self.assertEqual(len(presets), 35)
+        self.assertEqual(len(presets), 36)
         self.assertEqual(len({preset.key for preset in presets}), len(presets))
 
     def test_every_preset_builds_and_serializes_a_config(self):
