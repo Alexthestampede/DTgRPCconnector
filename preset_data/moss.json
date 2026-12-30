@@ -9,5 +9,5 @@
   "shift": 5.0,
   "width": 1024,
   "height": 1024,
-  "notes": "Official DT settings for moss_image_sft_i4x.ckpt: 30 steps, CFG 3.0 (guidance-distilled, unlike the usual CFG 1.0 turbo models), DDIM Trailing, shift 5.0. Not yet in the community-models catalog (new model) - no official recommendation note to cross-check."
+  "notes": "Official DT settings for the MOSS Image checkpoint: 30 steps, CFG 3.0 (guidance-distilled, unlike the usual CFG 1.0 turbo models), DDIM Trailing, shift 5.0. Not yet in the community-models catalog (new model) - no official recommendation note to cross-check."
 }

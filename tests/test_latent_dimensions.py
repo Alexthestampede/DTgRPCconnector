@@ -16,7 +16,7 @@ client = DrawThingsClient('192.168.2.150:7859', insecure=False, verify_ssl=False
 builder = flatbuffers.Builder(256)
 
 # Create string offset
-model_offset = builder.CreateString('realdream_15sd15_q6p_q8p.ckpt')
+model_offset = builder.CreateString('your_model.ckpt')
 
 # Build configuration with LATENT dimensions (64x64 for SD 1.5)
 GenerationConfiguration.Start(builder)

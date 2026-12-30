@@ -9,5 +9,5 @@
   "shift": 16.0,
   "width": 1024,
   "height": 1024,
-  "notes": "Undistilled base checkpoint: 50 steps, CFG 4.0, shift 16 (catalog: trained without step or guidance distillation; intended for fine-tuning/LoRA training). kontext edit model (strength forced 1.0 by dtline edit). Export referenced flux_3_klein_base_q8p.ckpt; on servers with only the i4x build the resolver matches it by file core."
+  "notes": "Undistilled base checkpoint: 50 steps, CFG 4.0, shift 16 (catalog: trained without step or guidance distillation; intended for fine-tuning/LoRA training). kontext edit model (strength forced 1.0 by dtline edit). Export referenced the checkpoint; on servers with only the i4x build the resolver matches it by file core."
 }

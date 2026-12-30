@@ -9,7 +9,10 @@
   "shift": 3.16,
   "resolution_dependent_shift": true,
   "loras": [
-    {"file": "anima_turbo_lora_v0.2_lora_f16.ckpt", "weight": 1.0}
+    {
+      "file": "anima_turbo_lora_v0.2_lora_f16.ckpt",
+      "weight": 1.0
+    }
   ],
-  "notes": "RECOMMENDED: Turbo LoRA reduces steps from 30 to 8 with minimal quality loss. Requires anima_turbo_lora_v0.2_lora_f16.ckpt. Base model: https://huggingface.co/circlestone-labs/Anima"
+  "notes": "RECOMMENDED: Turbo LoRA reduces steps from 30 to 8 with minimal quality loss. Requires your_lora.ckpt. Base model: https://huggingface.co/circlestone-labs/Anima"
 }

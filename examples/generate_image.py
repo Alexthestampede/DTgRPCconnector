@@ -20,7 +20,7 @@ def generate_image(
     server: str = '192.168.2.150:7859',
     output: str = 'output.png',
     negative_prompt: str = '',
-    model: str = 'realdream_15sd15_q6p_q8p.ckpt',
+    model: str = 'your_model.ckpt',
     size: int = 512,
     steps: int = 16,
     cfg_scale: float = 5.0,
@@ -186,10 +186,10 @@ Examples:
   python generate_image.py "portrait of a cat" --steps 30 --negative "blurry, bad quality"
 
   # SDXL model
-  python generate_image.py "futuristic city" --model juggernaut_xl_v9_q6p_q8p.ckpt --size 1024
+  python generate_image.py "futuristic city" --model your_model.ckpt --size 1024
 
   # Non-SD model with manual latent size override
-  python generate_image.py "Japanese garden" --model z_image_turbo_1.0_q6p.ckpt --size 1024 --steps 8 --latent-size 64
+  python generate_image.py "Japanese garden" --model your_model.ckpt --size 1024 --steps 8 --latent-size 64
         '''
     )
     
@@ -197,7 +197,7 @@ Examples:
     parser.add_argument('--server', default='192.168.2.150:7859', help='Server address')
     parser.add_argument('--output', '-o', default='output.png', help='Output filename')
     parser.add_argument('--negative', default='', help='Negative prompt')
-    parser.add_argument('--model', default='realdream_15sd15_q6p_q8p.ckpt', help='Model name')
+    parser.add_argument('--model', default='your_model.ckpt', help='Model name')
     parser.add_argument('--size', type=int, default=512, help='Image size (512, 768, 1024)')
     parser.add_argument('--steps', type=int, default=16, help='Number of steps')
     parser.add_argument('--cfg', type=float, default=5.0, help='CFG scale')

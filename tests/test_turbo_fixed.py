@@ -11,14 +11,14 @@ import time
 # Try SD 1.5 architecture: 1024 ÷ 64 = 16
 scale = 16
 
-print(f"Testing z_image_turbo_1.0_q6p.ckpt")
+print(f"Testing your_model.ckpt")
 print(f"Resolution: 1024×1024")
 print(f"Scale factor: {scale} (SD 1.5 architecture)\n")
 
 client = DrawThingsClient('192.168.2.150:7859', insecure=False, verify_ssl=False)
 
 builder = flatbuffers.Builder(1024)
-model_offset = builder.CreateString('z_image_turbo_1.0_q6p.ckpt')
+model_offset = builder.CreateString('your_model.ckpt')
 
 GenerationConfiguration.Start(builder)
 GenerationConfiguration.AddId(builder, 0)

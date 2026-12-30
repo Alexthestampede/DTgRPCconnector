@@ -130,8 +130,8 @@ class PresetTests(unittest.TestCase):
         self.assertNotIn("seed", preset.data)
         self.assertNotIn("model", preset.data)
 
-        config = preset.to_config(model="ideogram_4.6_dev_i4x.ckpt")
-        self.assertEqual(config.model, "ideogram_4.6_dev_i4x.ckpt")
+        config = preset.to_config(model="your_model.ckpt")
+        self.assertEqual(config.model, "your_model.ckpt")
         self.assertEqual(config.steps, 12)
         self.assertEqual(config.cfg_scale, 1.0)
         self.assertEqual(config.scheduler, "DDIM Trailing")

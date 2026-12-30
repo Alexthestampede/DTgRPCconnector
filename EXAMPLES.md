@@ -41,7 +41,7 @@ python examples/generate_image.py "a cute puppy playing in a garden"
 from drawthings_client import DrawThingsClient, ImageGenerationConfig
 
 config = ImageGenerationConfig(
-    model="realdream_15sd15_q6p_q8p.ckpt",
+    model="your_model.ckpt",
     steps=20,
     width=512,
     height=512,
@@ -107,7 +107,7 @@ that text as metadata, but the application must perform any LLM expansion.
 from drawthings_client import DrawThingsClient, ImageGenerationConfig
 
 config = ImageGenerationConfig(
-    model="flux_1_schnell_q8p.ckpt",
+    model="your_model.ckpt",
     steps=4,
     width=1024,
     height=1024,
@@ -131,7 +131,7 @@ with DrawThingsClient("server.example.com:7859", insecure=False, verify_ssl=Fals
 from drawthings_client import DrawThingsClient, ImageGenerationConfig
 
 config = ImageGenerationConfig(
-    model="juggernaut_xl_v9_q6p_q8p.ckpt",
+    model="your_model.ckpt",
     steps=30,
     width=1024,
     height=1024,
@@ -160,7 +160,7 @@ MOSS Image (OpenMOSS) is a text-to-image model with a FLUX-2 VAE and a Qwen 3.5 
 from drawthings_client import DrawThingsClient, ImageGenerationConfig
 
 config = ImageGenerationConfig(
-    model="moss_image_sft_q8p.ckpt",   # or moss_image_base_q8p.ckpt
+    model="your_model.ckpt",
     steps=50,
     width=1024,
     height=1024,                       # defaultScale 16 → 1024px
@@ -187,7 +187,7 @@ with DrawThingsClient("server.example.com:7859", insecure=False, verify_ssl=Fals
 from drawthings_client import DrawThingsClient, ImageGenerationConfig
 
 config = ImageGenerationConfig(
-    model="cosmos_2.5_2b_q8p.ckpt",    # use the filename the server advertises
+    model="your_model.ckpt",    # use the filename the server advertises
     steps=30,
     width=1024,
     height=1024,
@@ -213,7 +213,7 @@ MiniMax H3 Image (`minimax_h3_image`) is a kontext-style **edit** model that use
 from drawthings_client import DrawThingsClient, ImageGenerationConfig, ReferenceImage
 
 config = ImageGenerationConfig(
-    model="minimax_h3_image_i4x.ckpt",   # or the q8p variant
+    model="your_model.ckpt",   # or the q8p variant
     steps=6,
     width=4096,
     height=4096,               # 4–16 MP; upstream defaults to 4096×4096
@@ -243,7 +243,7 @@ with DrawThingsClient("server.example.com:7859", insecure=False, verify_ssl=Fals
 from drawthings_client import DrawThingsClient, ImageGenerationConfig
 
 config = ImageGenerationConfig(
-    model="realdream_15sd15_q6p_q8p.ckpt",
+    model="your_model.ckpt",
     steps=25,
     width=512,
     height=512,
@@ -272,7 +272,7 @@ Edit models (FLUX.2 Klein, etc.) can use **multiple reference images** for compo
 from drawthings_client import DrawThingsClient, ImageGenerationConfig, ReferenceImage
 
 config = ImageGenerationConfig(
-    model="flux_2_klein_4b_q6p.ckpt",
+    model="your_model.ckpt",
     steps=20,
     width=1024,
     height=1024,
@@ -313,7 +313,7 @@ requests; it can be changed with `DrawThingsClient(max_send_message_length=...)`
 from drawthings_client import DrawThingsClient, ImageGenerationConfig, ReferenceImage
 
 config = ImageGenerationConfig(
-    model="realvisionxl_v40inpaint_q6p_q8p.ckpt",
+    model="your_model.ckpt",
     steps=25,
     width=1024,
     height=1024,
@@ -349,7 +349,7 @@ Kontext models (such as Flux Klein) use an input image as a **reference**. The m
 from drawthings_client import DrawThingsClient, ImageGenerationConfig
 
 config = ImageGenerationConfig(
-    model="flux_klein_q6p.ckpt",
+    model="your_model.ckpt",
     steps=20,
     width=1024,
     height=1024,
@@ -375,7 +375,7 @@ with DrawThingsClient("server.example.com:7859", insecure=False, verify_ssl=Fals
 from drawthings_client import DrawThingsClient, ImageGenerationConfig
 
 config = ImageGenerationConfig(
-    model="flux_klein_q6p.ckpt",
+    model="your_model.ckpt",
     steps=25,
     width=1024,
     height=1024,
@@ -403,7 +403,7 @@ Qwen edit models work similarly but use a vision-language encoder. A Lightning L
 from drawthings_client import DrawThingsClient, ImageGenerationConfig, LoRAConfig
 
 config = ImageGenerationConfig(
-    model="qwen_image_edit_2511_q6p.ckpt",
+    model="your_model.ckpt",
     steps=4,
     width=1024,
     height=1024,
@@ -412,7 +412,7 @@ config = ImageGenerationConfig(
     strength=1.0,
     loras=[
         LoRAConfig(
-            file="qwen_image_edit_2511_lightning_4_step_v1.0_lora_f16.ckpt",
+            file="your_lora.ckpt",
             weight=1.0,
         )
     ],
@@ -441,7 +441,7 @@ Inpainting uses a mask image to define which areas to regenerate. White pixels i
 from drawthings_client import DrawThingsClient, ImageGenerationConfig
 
 config = ImageGenerationConfig(
-    model="realdream_15sd15_q6p_q8p.ckpt",
+    model="your_model.ckpt",
     steps=25,
     width=512,
     height=512,
@@ -496,7 +496,7 @@ from drawthings_client import DrawThingsClient, ImageGenerationConfig, ControlNe
 from Control import ControlInputType
 
 config = ImageGenerationConfig(
-    model="realdream_15sd15_q6p_q8p.ckpt",
+    model="your_model.ckpt",
     steps=25,
     width=512,
     height=512,
@@ -535,7 +535,7 @@ from drawthings_client import DrawThingsClient, ImageGenerationConfig, ControlNe
 from Control import ControlInputType, ControlMode
 
 config = ImageGenerationConfig(
-    model="realdream_15sd15_q6p_q8p.ckpt",
+    model="your_model.ckpt",
     steps=25,
     width=512,
     height=512,
@@ -543,7 +543,7 @@ config = ImageGenerationConfig(
     scheduler="UniPC ays",
     controls=[
         ControlNetConfig(
-            file="control_v11p_sd15_canny.ckpt",
+            file="your_controlnet.ckpt",
             weight=1.0,
             guidance_start=0.0,
             guidance_end=1.0,
@@ -569,7 +569,7 @@ from drawthings_client import DrawThingsClient, ImageGenerationConfig, ControlNe
 from Control import ControlInputType
 
 config = ImageGenerationConfig(
-    model="realdream_15sd15_q6p_q8p.ckpt",
+    model="your_model.ckpt",
     steps=25,
     width=512,
     height=512,
@@ -577,7 +577,7 @@ config = ImageGenerationConfig(
     scheduler="UniPC ays",
     controls=[
         ControlNetConfig(
-            file="control_v11f1p_sd15_depth.ckpt",
+            file="your_controlnet.ckpt",
             weight=0.8,
             input_override=ControlInputType.Depth,
         )
@@ -600,7 +600,7 @@ from drawthings_client import DrawThingsClient, ImageGenerationConfig, ControlNe
 from Control import ControlInputType
 
 config = ImageGenerationConfig(
-    model="realdream_15sd15_q6p_q8p.ckpt",
+    model="your_model.ckpt",
     steps=25,
     width=512,
     height=512,
@@ -608,7 +608,7 @@ config = ImageGenerationConfig(
     scheduler="UniPC ays",
     controls=[
         ControlNetConfig(
-            file="control_v11p_sd15_openpose.ckpt",
+            file="your_controlnet.ckpt",
             weight=1.0,
             input_override=ControlInputType.Pose,
         )
@@ -631,7 +631,7 @@ from drawthings_client import DrawThingsClient, ImageGenerationConfig, ControlNe
 from Control import ControlInputType
 
 config = ImageGenerationConfig(
-    model="realdream_15sd15_q6p_q8p.ckpt",
+    model="your_model.ckpt",
     steps=30,
     width=512,
     height=512,
@@ -639,13 +639,13 @@ config = ImageGenerationConfig(
     scheduler="UniPC ays",
     controls=[
         ControlNetConfig(
-            file="control_v11p_sd15_canny.ckpt",
+            file="your_controlnet.ckpt",
             weight=0.7,
             guidance_end=0.6,          # apply only for first 60% of steps
             input_override=ControlInputType.Canny,
         ),
         ControlNetConfig(
-            file="control_v11f1p_sd15_depth.ckpt",
+            file="your_controlnet.ckpt",
             weight=0.5,
             guidance_start=0.2,        # begin at 20% of steps
             guidance_end=1.0,
@@ -670,7 +670,7 @@ from drawthings_client import DrawThingsClient, ImageGenerationConfig, ControlNe
 from Control import ControlInputType
 
 config = ImageGenerationConfig(
-    model="realdream_15sd15_q6p_q8p.ckpt",
+    model="your_model.ckpt",
     steps=25,
     width=512,
     height=512,
@@ -678,7 +678,7 @@ config = ImageGenerationConfig(
     scheduler="UniPC ays",
     controls=[
         ControlNetConfig(
-            file="control_v11f1e_sd15_tile.ckpt",
+            file="your_controlnet.ckpt",
             weight=1.0,
             input_override=ControlInputType.Tile,
         )
@@ -706,14 +706,14 @@ LoRA adapters are passed directly inside the FlatBuffer generation config via `L
 from drawthings_client import DrawThingsClient, ImageGenerationConfig, LoRAConfig
 
 config = ImageGenerationConfig(
-    model="realdream_15sd15_q6p_q8p.ckpt",
+    model="your_model.ckpt",
     steps=20,
     width=512,
     height=512,
     cfg_scale=7.0,
     scheduler="UniPC ays",
     loras=[
-        LoRAConfig(file="anime_style_lora_f16.ckpt", weight=0.8),
+        LoRAConfig(file="your_lora.ckpt", weight=0.8),
     ],
 )
 
@@ -731,7 +731,7 @@ with DrawThingsClient("server.example.com:7859", insecure=False, verify_ssl=Fals
 from drawthings_client import DrawThingsClient, ImageGenerationConfig, LoRAConfig
 
 config = ImageGenerationConfig(
-    model="flux_1_dev_q6p.ckpt",
+    model="your_model.ckpt",
     steps=20,
     width=1024,
     height=1024,
@@ -739,8 +739,8 @@ config = ImageGenerationConfig(
     scheduler="Euler A Trailing",
     guidance_embed=3.5,
     loras=[
-        LoRAConfig(file="detail_enhancer_lora_f16.ckpt", weight=0.6),
-        LoRAConfig(file="lighting_style_lora_f16.ckpt",  weight=0.5),
+        LoRAConfig(file="your_lora.ckpt", weight=0.6),
+        LoRAConfig(file="your_lora.ckpt",  weight=0.5),
     ],
 )
 
@@ -758,7 +758,7 @@ with DrawThingsClient("server.example.com:7859", insecure=False, verify_ssl=Fals
 from drawthings_client import DrawThingsClient, ImageGenerationConfig, LoRAConfig
 
 config = ImageGenerationConfig(
-    model="qwen_image_edit_2511_q6p.ckpt",
+    model="your_model.ckpt",
     steps=4,
     width=1024,
     height=1024,
@@ -767,7 +767,7 @@ config = ImageGenerationConfig(
     strength=1.0,
     loras=[
         LoRAConfig(
-            file="qwen_image_edit_2511_lightning_4_step_v1.0_lora_f16.ckpt",
+            file="your_lora.ckpt",
             weight=1.0,
         )
     ],
@@ -808,7 +808,7 @@ LoRAConfig(file="general_lora.ckpt", weight=0.6, mode=0) # mode=0 = All
 from drawthings_client import DrawThingsClient, ImageGenerationConfig
 
 config = ImageGenerationConfig(
-    model="flux_1_dev_q6p.ckpt",
+    model="your_model.ckpt",
     steps=20,
     width=1024,
     height=1024,
@@ -838,7 +838,7 @@ with DrawThingsClient("server.example.com:7859", insecure=False, verify_ssl=Fals
 from drawthings_client import DrawThingsClient, ImageGenerationConfig
 
 config = ImageGenerationConfig(
-    model="juggernaut_xl_v9_q6p_q8p.ckpt",
+    model="your_model.ckpt",
     steps=30,
     width=1024,
     height=1024,
@@ -856,7 +856,7 @@ config = ImageGenerationConfig(
     negative_aesthetic_score=2.5,  # negative aesthetic conditioning
 
     # SDXL refiner
-    refiner_model="sdxl_refiner_1.0_q6p_q8p.ckpt",
+    refiner_model="your_refiner.ckpt",
     refiner_start=0.7,             # switch to refiner at 70% of steps
 
     # Separate CLIP-L and OpenCLIP-G prompts (advanced)
@@ -884,7 +884,7 @@ from drawthings_client import ImageGenerationConfig
 
 # SDXL has CLIP-L and OpenCLIP-G
 config = ImageGenerationConfig(
-    model="juggernaut_xl_v9_q6p_q8p.ckpt",
+    model="your_model.ckpt",
     steps=30,
     width=1024,
     height=1024,
@@ -900,7 +900,7 @@ config = ImageGenerationConfig(
 
 # FLUX has CLIP-L and T5
 config_flux = ImageGenerationConfig(
-    model="flux_1_dev_q6p.ckpt",
+    model="your_model.ckpt",
     steps=20,
     width=1024,
     height=1024,
@@ -924,7 +924,7 @@ TeaCache reduces computation by caching and reusing intermediate activations for
 from drawthings_client import DrawThingsClient, ImageGenerationConfig
 
 config = ImageGenerationConfig(
-    model="flux_1_dev_q6p.ckpt",
+    model="your_model.ckpt",
     steps=20,
     width=1024,
     height=1024,
@@ -956,7 +956,7 @@ For generating or decoding large images, tiling prevents out-of-memory errors:
 from drawthings_client import DrawThingsClient, ImageGenerationConfig
 
 config = ImageGenerationConfig(
-    model="realdream_15sd15_q6p_q8p.ckpt",
+    model="your_model.ckpt",
     steps=30,
     width=2048,
     height=2048,
@@ -992,7 +992,7 @@ Stable Video Diffusion generates a short video from a single image:
 from drawthings_client import DrawThingsClient, ImageGenerationConfig
 
 config = ImageGenerationConfig(
-    model="svd_xt_q6p.ckpt",
+    model="your_model.ckpt",
     steps=25,
     width=1024,
     height=576,
@@ -1027,7 +1027,7 @@ LTX 2.3 generates video from text prompts and returns synchronized stereo audio.
 from drawthings_client import DrawThingsClient, ImageGenerationConfig
 
 config = ImageGenerationConfig(
-    model="ltx_2_3_540p_q8p.ckpt",  # or 720p variant
+    model="your_model.ckpt",  # or 720p variant
     steps=30,
     width=960,              # 540p (540 * 16 / 9)
     height=540,
@@ -1072,7 +1072,7 @@ Stable Cascade and similar two-stage architectures use `stage_2_*` parameters fo
 from drawthings_client import DrawThingsClient, ImageGenerationConfig
 
 config = ImageGenerationConfig(
-    model="stable_cascade_q6p.ckpt",
+    model="your_model.ckpt",
     steps=20,
     width=1024,
     height=1024,
@@ -1143,7 +1143,7 @@ from model_metadata import ModelMetadata
 metadata = ModelMetadata("server.example.com:7859")
 
 # Get latent size for a specific model
-info = metadata.get_latent_info("flux_1_dev_q6p.ckpt")
+info = metadata.get_latent_info("your_model.ckpt")
 print(f"Latent size: {info['latent_size']}")   # 64
 print(f"Version: {info['version']}")           # flux1
 
@@ -1233,7 +1233,7 @@ prompts = [
 ]
 
 config = ImageGenerationConfig(
-    model="realdream_15sd15_q6p_q8p.ckpt",
+    model="your_model.ckpt",
     steps=20,
     width=512,
     height=512,
@@ -1262,7 +1262,7 @@ from drawthings_client import DrawThingsClient, ImageGenerationConfig
 from image_metadata import build_metadata
 
 config = ImageGenerationConfig(
-    model="novamatuream_v2029b_i8x.ckpt",
+    model="your_model.ckpt",
     steps=30,
     width=1024,
     height=1024,

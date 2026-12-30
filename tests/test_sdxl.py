@@ -12,7 +12,7 @@ from drawthings_client import StreamingProgressHandler
 
 # NOTE: Update this with the actual model filename!
 # Common variations: juggernaut_xl_v9.safetensors, juggernautXL_v9.safetensors, etc.
-SDXL_MODEL = "juggernaut_xl_v9_q6p_q8p.ckpt"
+SDXL_MODEL = "your_model.ckpt"
 
 # Create client
 client = DrawThingsClient('192.168.2.150:7859', insecure=False, verify_ssl=False)

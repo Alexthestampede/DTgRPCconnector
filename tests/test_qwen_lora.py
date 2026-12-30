@@ -12,8 +12,8 @@ from tensor_decoder import save_tensor_image
 import time
 
 # Configuration
-MODEL = 'qwen_image_edit_2511_q6p.ckpt'
-LORA_FILE = 'qwen_image_edit_2511_lightning_4_step_v1.0_lora_f16.ckpt'
+MODEL = 'your_model.ckpt'
+LORA_FILE = 'your_lora.ckpt'
 LORA_WEIGHT = 1.0  # Full strength
 PROMPT = 'a serene zen garden with cherry blossoms and a small stone lantern'
 STEPS = 4

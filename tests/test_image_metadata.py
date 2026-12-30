@@ -27,7 +27,7 @@ from tensor_decoder import save_tensor_image  # noqa: E402
 
 def _config() -> ImageGenerationConfig:
     return ImageGenerationConfig(
-        model="novamatuream_v2029b_i8x.ckpt",
+        model="your_model.ckpt",
         steps=30,
         width=1024,
         height=1024,
@@ -36,7 +36,7 @@ def _config() -> ImageGenerationConfig:
         shift=3.1581929,
         clip_skip=2,
         seed=185743714,
-        loras=[LoRAConfig(file="anima_turbo_lora_v0.2_lora_f16.ckpt", weight=1.0)],
+        loras=[LoRAConfig(file="your_lora.ckpt", weight=1.0)],
     )
 
 
@@ -66,12 +66,12 @@ class ImageMetadataTests(unittest.TestCase):
         self.assertEqual(meta["scale"], 4.0)
         self.assertEqual(meta["seed"], 185743714)
         self.assertEqual(meta["size"], "1024x1024")
-        self.assertEqual(meta["model"], "novamatuream_v2029b_i8x.ckpt")
+        self.assertEqual(meta["model"], "your_model.ckpt")
         self.assertAlmostEqual(meta["shift"], 3.1581929)
         self.assertEqual(meta["clip_skip"], 2)
         self.assertEqual(
             meta["lora"],
-            [{"model": "anima_turbo_lora_v0.2_lora_f16.ckpt", "weight": 1.0}],
+            [{"model": "your_lora.ckpt", "weight": 1.0}],
         )
         self.assertNotIn("loras", meta)
 
@@ -96,21 +96,21 @@ class ImageMetadataTests(unittest.TestCase):
     def test_a1111_parameters_include_lora_tokens(self):
         meta = build_metadata(_config(), "a portrait", "- blurry")
         self.assertEqual(
-            lora_tokens(meta), ["<lora:anima_turbo_lora_v0.2_lora_f16:1>"]
+            lora_tokens(meta), ["<lora:your_lora:1>"]
         )
         text = parameters_text(meta)
-        self.assertIn("a portrait <lora:anima_turbo_lora_v0.2_lora_f16:1>", text)
+        self.assertIn("a portrait <lora:your_lora:1>", text)
         self.assertIn("Negative prompt: - blurry", text)
         self.assertIn("Steps: 30", text)
         self.assertIn("Sampler: DDIM Trailing", text)
         self.assertIn("CFG scale: 4", text)
         self.assertIn("Size: 1024x1024", text)
-        self.assertIn("Model: novamatuream_v2029b_i8x.ckpt", text)
+        self.assertIn("Model: your_model.ckpt", text)
 
     def test_description_is_human_readable(self):
         text = description_text(build_metadata(_config(), "a portrait"))
-        self.assertIn("Model: novamatuream_v2029b_i8x.ckpt", text)
-        self.assertIn("LoRA Model: anima_turbo_lora_v0.2_lora_f16.ckpt", text)
+        self.assertIn("Model: your_model.ckpt", text)
+        self.assertIn("LoRA Model: your_lora.ckpt", text)
 
     def test_png_chunks_round_trip(self):
         meta = build_metadata(_config(), "a portrait", "- blurry")
@@ -123,7 +123,7 @@ class ImageMetadataTests(unittest.TestCase):
                 info = img.info
                 self.assertEqual(info["Software"], "DTgRPCconnector")
                 self.assertIn("a portrait", info["parameters"])
-                self.assertIn("<lora:anima_turbo_lora_v0.2_lora_f16:1>", info["parameters"])
+                self.assertIn("<lora:your_lora:1>", info["parameters"])
                 self.assertEqual(
                     json.loads(info["Comment"]),
                     meta,
@@ -156,6 +156,28 @@ class ImageMetadataTests(unittest.TestCase):
             )
             with Image.open(saved[0]) as img:
                 self.assertNotIn("parameters", img.info)
+
+    def test_structured_blocks_survive_normalization(self):
+        """List-of-mapping extras (e.g. a multi-stage 'chain') are preserved."""
+        meta = normalize_metadata(
+            {
+                "prompt": "p",
+                "chain": [
+                    {"stage": 1, "model_file": "a.ckpt", "steps": 10, "strength": None},
+                    {"stage": 2, "model_file": "b.ckpt", "steps": 20, "strength": 0.6},
+                ],
+            }
+        )
+        self.assertEqual([s["stage"] for s in meta["chain"]], [1, 2])
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "chain.png"
+            Image.new("RGB", (2, 2)).save(
+                path, "PNG", pnginfo=pnginfo_from_metadata(meta)
+            )
+            with Image.open(path) as img:
+                comment = json.loads(img.info["Comment"])
+                self.assertEqual(len(comment["chain"]), 2)
+                self.assertEqual(comment["chain"][1]["strength"], 0.6)
 
     def test_llm_settings_are_normalized(self):
         meta = build_metadata(

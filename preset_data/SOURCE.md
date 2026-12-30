@@ -21,5 +21,9 @@ block with recommended expander sampling settings (`num_ctx`, `top_p`,
 same dict to `image_metadata.build_metadata(..., llm=...)` to record the
 settings actually used.
 
+Preset `loras` entries name the adapter files the recipe requires; notes,
+descriptions, and raw exports use generic placeholders and do not name
+base-model checkpoints.
+
 After syncing a newer catalog, run `python tests/test_presets.py` and update the
 expected catalog count in that test.

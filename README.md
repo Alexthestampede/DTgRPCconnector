@@ -80,7 +80,7 @@ from drawthings_client import DrawThingsClient, ImageGenerationConfig
 
 config = ImageGenerationConfig.from_preset(
     "krea2_turbo",
-    model="krea_2_turbo_q6p.ckpt",  # check examples/list_models.py
+    model="your_model.ckpt",  # check examples/list_models.py
     seed=42,                        # optional override
 )
 
@@ -97,7 +97,7 @@ Kontext models use a reference image as visual context. The model VAE-encodes it
 from drawthings_client import DrawThingsClient, ImageGenerationConfig
 
 config = ImageGenerationConfig(
-    model="flux_klein_q6p.ckpt",
+    model="your_model.ckpt",
     steps=20,
     width=1024,
     height=1024,
@@ -121,7 +121,7 @@ with DrawThingsClient("server.example.com:7859", insecure=False, verify_ssl=Fals
 from drawthings_client import DrawThingsClient, ImageGenerationConfig
 
 config = ImageGenerationConfig(
-    model="realdream_15sd15_q6p_q8p.ckpt",
+    model="your_model.ckpt",
     steps=25,
     width=512,
     height=512,
@@ -147,7 +147,7 @@ from drawthings_client import DrawThingsClient, ImageGenerationConfig, ControlNe
 from Control import ControlInputType, ControlMode
 
 config = ImageGenerationConfig(
-    model="realdream_15sd15_q6p_q8p.ckpt",
+    model="your_model.ckpt",
     steps=25,
     width=512,
     height=512,
@@ -155,7 +155,7 @@ config = ImageGenerationConfig(
     scheduler="UniPC ays",
     controls=[
         ControlNetConfig(
-            file="control_v11p_sd15_canny.ckpt",
+            file="your_controlnet.ckpt",
             weight=1.0,
             guidance_start=0.0,
             guidance_end=1.0,
@@ -179,7 +179,7 @@ with DrawThingsClient("server.example.com:7859", insecure=False, verify_ssl=Fals
 from drawthings_client import DrawThingsClient, ImageGenerationConfig, LoRAConfig
 
 config = ImageGenerationConfig(
-    model="flux_1_dev_q6p.ckpt",
+    model="your_model.ckpt",
     steps=20,
     width=1024,
     height=1024,
@@ -203,7 +203,7 @@ Edit models (FLUX.2 Klein, etc.) can see and combine the content of multiple ref
 from drawthings_client import DrawThingsClient, ImageGenerationConfig, ReferenceImage
 
 config = ImageGenerationConfig(
-    model="flux_2_klein_4b_q6p.ckpt",
+    model="your_model.ckpt",
     steps=20,
     width=1024,
     height=1024,
@@ -231,7 +231,7 @@ with DrawThingsClient("server.example.com:7859", insecure=False, verify_ssl=Fals
 from drawthings_client import DrawThingsClient, ImageGenerationConfig
 
 config = ImageGenerationConfig(
-    model="ltx_2_3_540p_q8p.ckpt",
+    model="your_model.ckpt",
     steps=30,
     width=960,
     height=540,
@@ -385,7 +385,7 @@ from drawthings_client import ImageGenerationConfig
 
 config = ImageGenerationConfig(
     # --- Required ---
-    model="realdream_15sd15_q6p_q8p.ckpt",
+    model="your_model.ckpt",
     steps=16,
     width=512,
     height=512,
@@ -589,7 +589,7 @@ from drawthings_client import ControlNetConfig
 from Control import ControlInputType, ControlMode
 
 ControlNetConfig(
-    file="control_v11p_sd15_canny.ckpt",  # empty string for built-in (e.g., inpaint)
+    file="your_controlnet.ckpt",  # empty string for built-in (e.g., inpaint)
     weight=1.0,
     guidance_start=0.0,     # fraction of steps where control begins
     guidance_end=1.0,       # fraction of steps where control ends
@@ -738,7 +738,7 @@ Correct configuration for a kontext edit:
 
 ```python
 config = ImageGenerationConfig(
-    model="flux_klein_q6p.ckpt",
+    model="your_model.ckpt",
     steps=20,
     width=1024,
     height=1024,
@@ -767,7 +767,7 @@ The client automatically fetches latent size from server metadata:
 from model_metadata import ModelMetadata
 
 metadata = ModelMetadata("server.example.com:7859")
-model_info = metadata.get_latent_info("flux_1_schnell_q8p.ckpt")
+model_info = metadata.get_latent_info("your_model.ckpt")
 latent_size = model_info["latent_size"]   # 64
 version     = model_info["version"]       # "flux1"
 ```

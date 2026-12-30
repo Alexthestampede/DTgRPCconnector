@@ -10,7 +10,7 @@ import time
 
 # Settings from the user
 settings = {
-    "model": "z_image_turbo_1.0_q6p.ckpt",
+    "model": "your_model.ckpt",
     "width": 1024,
     "height": 1024,
     "steps": 8,

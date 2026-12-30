@@ -9,7 +9,7 @@ import time
 client = DrawThingsClient('192.168.2.150:7859', insecure=False, verify_ssl=False)
 
 builder = flatbuffers.Builder(256)
-model_offset = builder.CreateString('realdream_15sd15_q6p_q8p.ckpt')
+model_offset = builder.CreateString('your_model.ckpt')
 
 GenerationConfiguration.Start(builder)
 GenerationConfiguration.AddId(builder, 0)

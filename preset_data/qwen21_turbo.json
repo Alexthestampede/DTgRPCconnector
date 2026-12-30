@@ -9,5 +9,5 @@
   "shift": 6.5,
   "width": 1536,
   "height": 1536,
-  "notes": "Dedicated turbo model qwen_image_2.1_turbo_i4x.ckpt: 8 steps, CFG 1.0, DDIM Trailing, shift 6.5, 1536x1536 official base. Turbo behavior built in. Also edit/kontext-capable like the base 2.1 model."
+  "notes": "Dedicated turbo model variant: 8 steps, CFG 1.0, DDIM Trailing, shift 6.5, 1536x1536 official base. Turbo behavior built in. Also edit/kontext-capable like the base 2.1 model."
 }

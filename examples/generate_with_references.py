@@ -85,8 +85,8 @@ def main():
     )
     parser.add_argument(
         "--model",
-        default="flux_klein_q6p.ckpt",
-        help="Model to use (default: flux_klein_q6p.ckpt)",
+        default="your_model.ckpt",
+        help="Model to use (default: your_model.ckpt)",
     )
     parser.add_argument(
         "--server",

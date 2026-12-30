@@ -26,7 +26,7 @@ def tensor_dimensions(tensor):
 
 def make_config(width=64, height=128):
     return ImageGenerationConfig(
-        model="minimax_h3_image_i4x.ckpt",
+        model="your_model.ckpt",
         steps=6,
         width=width,
         height=height,

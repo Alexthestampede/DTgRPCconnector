@@ -141,6 +141,11 @@ References are encoded at native size by default, independently of the output ca
 - Prompt-expander/LLM settings are metadata only: pass `llm={...}` to `build_metadata()` and read `preset.llm`; `normalize_llm()` accepts `num_ctx`/`numCtx`, `top_p`/`topP`, `top_k`, `repeat_last_n`, `temperature`, etc. The client never calls an LLM.
 - Metadata is opt-in: saves without `metadata=` remain bare PNGs.
 
+## Checkpoint Names
+
+- Never hardcode specific model, LoRA, or ControlNet checkpoint filenames in docs, examples, tests, preset notes, or raw exports. Use generic placeholders: `your_model.ckpt`, `your_lora.ckpt`, `your_controlnet.ckpt`, `your_refiner.ckpt` (prose may use `<model>` / `<lora>`).
+- Preset `loras` entries are recipe data and may name the adapter files a preset requires; notes and descriptions stay generic.
+
 ## Video Generation Notes
 
 - Use `generate_media()` to capture frames **and** audio (`GenerationResult.images` / `.audio`); `generate_image()` still returns just `List[bytes]` and discards audio (kept for backward compatibility).

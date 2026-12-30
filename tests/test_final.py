@@ -18,7 +18,7 @@ def main():
 
     # Complete configuration matching official client settings
     config = ImageGenerationConfig(
-        model="realdream_15sd15_q6p_q8p.ckpt",  # Filename, not display name
+        model="your_model.ckpt",  # Filename, not display name
         steps=16,
         width=512,
         height=512,
